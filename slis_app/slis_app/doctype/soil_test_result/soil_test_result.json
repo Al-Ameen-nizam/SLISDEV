@@ -94,15 +94,14 @@
   {
    "fieldname": "real_sample_id",
    "fieldtype": "Data",
-   "label": "Sample Id",
-   "unique": 1
+   "label": "Sample Id"
   }
  ],
  "grid_page_length": 50,
  "hide_toolbar": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-04-27 12:06:30.901069",
+ "modified": "2026-04-27 15:19:10.209572",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Soil Test Result",

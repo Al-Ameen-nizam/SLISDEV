@@ -26,8 +26,9 @@
   "column_break_nxzn",
   "consultancy_type",
   "status",
-  "department_details_section",
+  "section_break_vsvb",
   "type_of_collection",
+  "department_details_section",
   "name_of_type",
   "district_name",
   "local_body",
@@ -563,7 +564,7 @@
    "label": "Taluk"
   },
   {
-   "depends_on": "eval: doc.client_type != \"Department\"",
+   "depends_on": "eval: doc.client_type!= \"Department\"",
    "fieldname": "amount_payable",
    "fieldtype": "Data",
    "label": "Amount Payable"
@@ -659,6 +660,7 @@
    "read_only": 1
   },
   {
+   "depends_on": "eval:doc.client_type == 'Department'",
    "fieldname": "department_details_section",
    "fieldtype": "Section Break",
    "label": "Department Details"
@@ -722,6 +724,7 @@
    "label": "Lab Code Prefix"
   },
   {
+   "depends_on": "eval:doc.client_type == 'Department'",
    "fieldname": "lab_code_start",
    "fieldtype": "Int",
    "label": "Lab code start"
@@ -732,12 +735,16 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "Lab Code"
+  },
+  {
+   "fieldname": "section_break_vsvb",
+   "fieldtype": "Section Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-04-27 12:46:19.636213",
+ "modified": "2026-04-29 12:06:13.341236",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Soil Sample Collection",
