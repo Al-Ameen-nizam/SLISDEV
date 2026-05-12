@@ -11,3 +11,5 @@ def get_current_financial_year():
         # Returns 2025-26
         fy = f"{today.year - 1}-{str(today.year)[2:]}"
     return fy
+
+

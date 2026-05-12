@@ -1,0 +1,23 @@
+{
+ "content": null,
+ "creation": "2026-05-07 15:00:09.665464",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-05-07 15:00:09.665464",
+ "modified_by": "Administrator",
+ "module": "Slis App",
+ "name": "soil-dashboard",
+ "owner": "Administrator",
+ "page_name": "soil-dashboard",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Soil Intake Dashboard"
+}

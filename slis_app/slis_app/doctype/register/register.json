@@ -80,7 +80,7 @@
   {
    "fieldname": "name_of_type",
    "fieldtype": "Data",
-   "label": "Name of Type"
+   "label": "Department Programs Names"
   },
   {
    "fieldname": "number_of_sample",

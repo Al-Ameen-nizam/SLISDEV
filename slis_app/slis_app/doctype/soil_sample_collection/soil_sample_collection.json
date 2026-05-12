@@ -28,20 +28,6 @@
   "status",
   "section_break_vsvb",
   "type_of_collection",
-  "department_details_section",
-  "name_of_type",
-  "district_name",
-  "local_body",
-  "panchayath_name",
-  "block_name",
-  "number_of_samples",
-  "collection_date",
-  "lab_code_prefix",
-  "lab_code_start",
-  "lab_code",
-  "html",
-  "section_break_usar",
-  "sample_data",
   "sample_related_section",
   "state",
   "local_body_type",
@@ -82,9 +68,20 @@
   "item_and_pricing_section",
   "column_break_pecc",
   "tests",
-  "amount_payable",
-  "discount_percentage",
+  "department_details_section",
+  "name_of_type",
+  "district_name",
+  "local_body",
   "total_parameter_count",
+  "panchayath_name",
+  "block_name",
+  "number_of_samples",
+  "collection_date",
+  "lab_code_prefix",
+  "lab_code_start",
+  "lab_code",
+  "html",
+  "sample_data",
   "dates_section",
   "assigned_to_lab_date",
   "assigned_to_ra__date",
@@ -92,7 +89,7 @@
   "return_to_psc_date",
   "return_to_sc_date",
   "common_section",
-  "date_of_collection",
+  "date_of_collection1",
   "lab_register_created",
   "allow_send_back_reason",
   "psc_entry_target_lab",
@@ -131,12 +128,6 @@
    "label": "Client Type",
    "read_only": 1,
    "reqd": 1
-  },
-  {
-   "fieldname": "date_of_collection",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "Date Of Collection"
   },
   {
    "default": "0",
@@ -564,18 +555,6 @@
    "label": "Taluk"
   },
   {
-   "depends_on": "eval: doc.client_type!= \"Department\"",
-   "fieldname": "amount_payable",
-   "fieldtype": "Data",
-   "label": "Amount Payable"
-  },
-  {
-   "depends_on": "eval: doc.client_type != \"Department\"",
-   "fieldname": "discount_percentage",
-   "fieldtype": "Data",
-   "label": "Discount % "
-  },
-  {
    "fieldname": "section_break_vuxt",
    "fieldtype": "Section Break"
   },
@@ -635,14 +614,12 @@
   {
    "fieldname": "status",
    "fieldtype": "Select",
-   "hidden": 1,
    "label": "status",
    "options": "\nDraft\nSave\nEnter File number\nWith Senior Chemist\nWith Assistant Director\nWith Director\nWith PSC Officer\nWith Research Assistant\nReturned to Senior Chemist(Overload)\nReturned to PSC (Overload)\ncompleted\nCancelled"
   },
   {
    "fieldname": "total_parameter_count",
    "fieldtype": "Int",
-   "hidden": 1,
    "label": "Total Parameter Count"
   },
   {
@@ -656,14 +633,13 @@
   {
    "fieldname": "name_of_type",
    "fieldtype": "Data",
-   "label": "Name of Type",
+   "label": "Department Programs Names",
    "read_only": 1
   },
   {
-   "depends_on": "eval:doc.client_type == 'Department'",
    "fieldname": "department_details_section",
    "fieldtype": "Section Break",
-   "label": "Department Details"
+   "label": "Details"
   },
   {
    "fieldname": "district_name",
@@ -686,7 +662,7 @@
   },
   {
    "fieldname": "block_name",
-   "fieldtype": "Small Text",
+   "fieldtype": "Data",
    "label": "Block"
   },
   {
@@ -701,14 +677,8 @@
    "label": "HTML"
   },
   {
-   "depends_on": "eval:doc.client_type == 'Department'",
-   "fieldname": "section_break_usar",
-   "fieldtype": "Section Break"
-  },
-  {
    "fieldname": "sample_data",
    "fieldtype": "Table",
-   "hidden": 1,
    "label": "Sample Data",
    "options": "Sample Data"
   },
@@ -727,7 +697,7 @@
    "depends_on": "eval:doc.client_type == 'Department'",
    "fieldname": "lab_code_start",
    "fieldtype": "Int",
-   "label": "Lab code start"
+   "label": "Lab code starting Number"
   },
   {
    "depends_on": "eval:doc.client_type == 'Department'",
@@ -739,12 +709,19 @@
   {
    "fieldname": "section_break_vsvb",
    "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.client_type == 'Farmer'",
+   "fieldname": "date_of_collection1",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date Of Collection"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-04-29 12:06:13.341236",
+ "modified": "2026-05-09 13:43:10.920204",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Soil Sample Collection",
@@ -771,6 +748,17 @@
    "read": 1,
    "report": 1,
    "role": "Creator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Soil Intaker L2",
    "select": 1,
    "share": 1,
    "write": 1

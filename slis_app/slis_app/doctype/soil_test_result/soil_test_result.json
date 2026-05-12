@@ -6,22 +6,24 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "sample_id",
-  "real_sample_id",
+  "main_sample_id",
+  "client_type",
   "results_table",
   "variable_inputs",
   "recommendations_table",
   "lab_name",
-  "client_type",
   "type_of_collection",
   "name_of_type",
+  "section_break_amew",
+  "lab_code_prefix",
+  "lab_code_start",
   "number_of_sample",
   "test_sample_data",
   "html"
  ],
  "fields": [
   {
-   "depends_on": "eval:doc.client_type != 'Department'",
+   "depends_on": "eval:doc.client_type == 'Farmer'",
    "fieldname": "results_table",
    "fieldtype": "Table",
    "label": "Tests Performed",
@@ -29,17 +31,12 @@
    "read_only": 1
   },
   {
-   "depends_on": "eval:doc.client_type != 'Department'",
+   "depends_on": "eval:doc.client_type == 'Farmer'",
    "fieldname": "variable_inputs",
    "fieldtype": "Table",
+   "hidden": 1,
    "label": "Raw Measurements",
    "options": "Result Variable Value"
-  },
-  {
-   "fieldname": "sample_id",
-   "fieldtype": "Link",
-   "label": "Register Id",
-   "options": "Register"
   },
   {
    "depends_on": "eval:doc.client_type != 'Department'",
@@ -70,10 +67,10 @@
    "depends_on": "eval:doc.client_type == 'Department'",
    "fieldname": "name_of_type",
    "fieldtype": "Data",
-   "label": "Name of Type"
+   "label": "Department Programs Names"
   },
   {
-   "depends_on": "eval:doc.client_type == 'Department'",
+   "depends_on": "eval:doc.client_type == 'Department' || doc.client_type == 'Consultancy'",
    "fieldname": "test_sample_data",
    "fieldtype": "Table",
    "hidden": 1,
@@ -81,7 +78,7 @@
    "options": "Sample Data"
   },
   {
-   "depends_on": "eval:doc.client_type == 'Department'",
+   "depends_on": "eval:doc.client_type == 'Department' || doc.client_type == 'Consultancy'",
    "fieldname": "number_of_sample",
    "fieldtype": "Int",
    "label": "Number of Sample"
@@ -92,16 +89,33 @@
    "label": "HTML"
   },
   {
-   "fieldname": "real_sample_id",
+   "depends_on": "eval:doc.client_type == 'Department' || doc.client_type == 'Consultancy'",
+   "fieldname": "lab_code_prefix",
    "fieldtype": "Data",
-   "label": "Sample Id"
+   "label": "Lab Code Prefix"
+  },
+  {
+   "depends_on": "eval:doc.client_type == 'Department' || doc.client_type == 'Consultancy'",
+   "fieldname": "lab_code_start",
+   "fieldtype": "Int",
+   "label": "Lab Code Start"
+  },
+  {
+   "depends_on": "eval:doc.client_type != 'Farmer'",
+   "fieldname": "section_break_amew",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "main_sample_id",
+   "fieldtype": "Data",
+   "label": "sample ID"
   }
  ],
  "grid_page_length": 50,
  "hide_toolbar": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-04-27 15:19:10.209572",
+ "modified": "2026-05-07 17:18:54.906570",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Soil Test Result",

@@ -5,5 +5,5 @@
 from frappe.model.document import Document
 
 
-class NameOfType(Document):
+class SoilSamplePayment(Document):
 	pass

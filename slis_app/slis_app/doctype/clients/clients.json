@@ -149,7 +149,7 @@
   {
    "fieldname": "alternate_contact_number",
    "fieldtype": "Data",
-   "label": "Alternate Contact Number ( Whatsapp )"
+   "label": "Alternate Contact Number "
   },
   {
    "fieldname": "login_lab_name",
@@ -163,7 +163,7 @@
  "hide_toolbar": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-04-29 12:41:28.534334",
+ "modified": "2026-05-05 15:18:26.601413",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Clients",

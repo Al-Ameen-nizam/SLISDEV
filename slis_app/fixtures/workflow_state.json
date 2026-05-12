@@ -183,15 +183,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-02-20 10:48:25.640663",
-  "name": "Enter File number",
-  "style": "",
-  "workflow_state_name": "Enter File number"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2026-02-06 22:59:36.595419",
   "name": "Accepted By RA",
   "style": "",
@@ -255,15 +246,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-02-06 22:55:48.093392",
-  "name": "Returned to PSC (Overload)",
-  "style": "",
-  "workflow_state_name": "Returned to PSC (Overload)"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2026-02-06 22:46:36.793131",
   "name": "With Senior Chemist",
   "style": "",
@@ -286,5 +268,23 @@
   "name": "Draft",
   "style": "",
   "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-02-20 10:48:25.640663",
+  "name": "Enter File number",
+  "style": "",
+  "workflow_state_name": "Enter File number"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-02-06 22:55:48.093392",
+  "name": "Returned to PSC (Overload)",
+  "style": "",
+  "workflow_state_name": "Returned to PSC (Overload)"
  }
 ]

@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestNameOfType(FrappeTestCase):
+class TestSoilSamplePayment(FrappeTestCase):
 	pass

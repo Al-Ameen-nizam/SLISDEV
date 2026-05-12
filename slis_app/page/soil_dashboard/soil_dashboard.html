@@ -1,0 +1,58 @@
+<div class="soil-dash" style="padding: 20px;">
+
+  <!-- Top bar -->
+  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+    <div style="display:flex; align-items:center; gap:16px;">
+
+  <div style="background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:12px 20px;">
+    <div style="font-size:11px; color:#888; text-transform:uppercase;">
+      Financial Year
+    </div>
+
+    <select id="fy-filter"
+      style="border:none; font-size:20px; font-weight:600; outline:none; background:none; padding-top:4px;">
+    </select>
+  </div>
+
+</div>
+      <div>
+        <div style="font-size:11px; color:#888; text-transform:uppercase; letter-spacing:.05em;">Financial Year</div>
+        <div id="fy-display" style="font-size:22px; font-weight:600; color:#1a1a1a;">--</div>
+      </div>
+    </div>
+    <div style="font-size:12px; color:#aaa;" id="sync-info">Loading...</div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div id="kpi-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:24px;"></div>
+
+  <!-- Charts row -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
+    <div style="background:#fff; border:1px solid #e8e8e8; border-radius:12px; padding:18px;">
+      <div style="font-size:13px; font-weight:500; margin-bottom:4px;">Sample status distribution</div>
+      <div style="font-size:11px; color:#aaa; margin-bottom:14px;">All stages · current month</div>
+      <div id="status-legend" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px;"></div>
+      <div style="position:relative; height:220px;">
+        <canvas id="statusChart"></canvas>
+      </div>
+    </div>
+    <div style="background:#fff; border:1px solid #e8e8e8; border-radius:12px; padding:18px;">
+      <div style="font-size:13px; font-weight:500; margin-bottom:4px;">Lab completion overview</div>
+      <div style="font-size:11px; color:#aaa; margin-bottom:14px;">Pending vs completed · current FY</div>
+      <div id="lab-legend" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px;"></div>
+      <div style="position:relative; height:220px;">
+        <canvas id="labChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab table -->
+  <div style="background:#fff; border:1px solid #e8e8e8; border-radius:12px; padding:18px;">
+    <div style="font-size:13px; font-weight:500; margin-bottom:14px;">Lab-wise sample data · current FY</div>
+    <div id="lab-table-wrap">
+      <div style="color:#aaa; font-size:13px;">Loading...</div>
+    </div>
+  </div>
+
+</div>
+
