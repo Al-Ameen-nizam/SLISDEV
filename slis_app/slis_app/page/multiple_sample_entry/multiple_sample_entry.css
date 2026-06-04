@@ -1,0 +1,194 @@
+/* =============================================================================
+   SLIS — Multiple Sample Entry styles
+   File: slis/page/multiple_sample_entry/multiple_sample_entry.css
+   ============================================================================= */
+
+/* ── header bar ──────────────────────────────────────────────────────────── */
+.mse-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0 14px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.mse-header-meta   { display: flex; flex-direction: column; gap: 3px; }
+.mse-title         { font-size: 15px; font-weight: 600; color: var(--text-color); }
+.mse-subtitle      { font-size: 12px; color: var(--text-muted); }
+.mse-header-actions{ margin-left: auto; display: flex; gap: 8px; }
+
+/* ── scrollable grid container ───────────────────────────────────────────── */
+.mse-grid-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md, 6px);
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+/* ── table base ──────────────────────────────────────────────────────────── */
+.mse-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+/* ── header row ──────────────────────────────────────────────────────────── */
+.mse-grid thead tr {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+.mse-grid thead th {
+    background: var(--control-bg, #f4f5f6);
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+.mse-th-sample {
+    text-align: left !important;
+    min-width: 160px;
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--control-bg, #f4f5f6) !important;
+    border-right: 1px solid var(--border-color);
+}
+.mse-unit {
+    display: block;
+    font-weight: 400;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ── body rows ───────────────────────────────────────────────────────────── */
+.mse-grid tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.1s;
+}
+.mse-grid tbody tr:last-child {
+    border-bottom: none;
+}
+.mse-grid tbody tr:hover {
+    background: var(--fg-hover-color, #f9f9f9);
+}
+
+/* ── sample id cell ──────────────────────────────────────────────────────── */
+.mse-td-sample {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-color);
+    white-space: nowrap;
+    position: sticky;
+    left: 0;
+    background: var(--card-bg, #fff);
+    border-right: 1px solid var(--border-color);
+    z-index: 1;
+}
+.mse-grid tbody tr:hover .mse-td-sample {
+    background: var(--fg-hover-color, #f9f9f9);
+}
+
+/* ── active cell (test IS in package) ────────────────────────────────────── */
+.mse-cell-active {
+    text-align: center;
+    padding: 6px 8px;
+    cursor: pointer;
+    transition: background 0.12s;
+    min-width: 80px;
+}
+.mse-cell-active:hover {
+    background: var(--blue-highlight-color, #e8f4ff);
+}
+.mse-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+.mse-empty {
+    font-size: 14px;
+    color: var(--text-extra-muted, #bbb);
+}
+
+/* saved state — light green tint */
+.mse-cell-saved {
+    background: #f0faf4;
+}
+.mse-cell-saved:hover {
+    background: #e0f5ea !important;
+}
+.mse-cell-saved .mse-val {
+    color: var(--green-600, #28a745);
+}
+
+/* ── disabled cell (test NOT in package) ─────────────────────────────────── */
+.mse-cell-disabled {
+    text-align: center;
+    padding: 6px 8px;
+    background: var(--control-bg, #f4f5f6);
+    cursor: not-allowed;
+    min-width: 80px;
+}
+.mse-na {
+    font-size: 11px;
+    color: var(--text-extra-muted, #bbb);
+    font-style: italic;
+}
+
+/* ── legend ──────────────────────────────────────────────────────────────── */
+.mse-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+.mse-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.mse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.mse-dot-saved  { background: var(--green-500, #28a745); }
+.mse-dot-active { background: var(--blue-500, #4c85e8);  }
+.mse-dot-na     { background: var(--gray-400, #ccc);     }
+
+/* ── popup formula display ───────────────────────────────────────────────── */
+.mse-popup-formula {
+    background: var(--control-bg, #f4f5f6);
+    border-radius: var(--border-radius-sm, 4px);
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.mse-popup-formula-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.mse-popup-formula-code {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    font-family: var(--font-monospace, monospace);
+    background: none;
+    border: none;
+    padding: 0;
+}

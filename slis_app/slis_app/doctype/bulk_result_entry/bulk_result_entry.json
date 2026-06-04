@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:batch_id",
+ "creation": "2026-05-27 20:08:27.449796",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_u2ia",
+  "amended_from",
+  "entry_date",
+  "status",
+  "remarks",
+  "result_grid",
+  "selected_tests",
+  "result_items",
+  "section_break_ebym",
+  "batch_id",
+  "html",
+  "sample_data"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_u2ia",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Bulk Result Entry",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "entry_date",
+   "fieldtype": "Date",
+   "label": "Entry Date"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nDraft\nIn Progress\nCompleted"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "result_grid",
+   "fieldtype": "HTML",
+   "label": "Result Grid"
+  },
+  {
+   "fieldname": "selected_tests",
+   "fieldtype": "Table",
+   "label": "Selected Tests",
+   "options": "Selected Test"
+  },
+  {
+   "fieldname": "result_items",
+   "fieldtype": "Table",
+   "label": "Result Items",
+   "options": "Bulk Result Entry Item"
+  },
+  {
+   "fieldname": "section_break_ebym",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "html",
+   "fieldtype": "HTML",
+   "label": "Result HTML"
+  },
+  {
+   "fieldname": "sample_data",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Sample Data",
+   "options": "Sample Data"
+  },
+  {
+   "fieldname": "batch_id",
+   "fieldtype": "Data",
+   "label": "Batch ID",
+   "unique": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-06-04 13:01:44.491560",
+ "modified_by": "Administrator",
+ "module": "Slis App",
+ "name": "Bulk Result Entry",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

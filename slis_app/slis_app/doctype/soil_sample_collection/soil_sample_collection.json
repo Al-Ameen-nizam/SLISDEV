@@ -26,6 +26,11 @@
   "column_break_nxzn",
   "consultancy_type",
   "status",
+  "is_master_sample",
+  "is_generated_sample",
+  "parent_sample",
+  "reference_sample_id",
+  "sample_id",
   "section_break_vsvb",
   "type_of_collection",
   "sample_related_section",
@@ -89,7 +94,7 @@
   "return_to_psc_date",
   "return_to_sc_date",
   "common_section",
-  "date_of_collection1",
+  "date_of_collection",
   "lab_register_created",
   "allow_send_back_reason",
   "psc_entry_target_lab",
@@ -102,6 +107,8 @@
   "target_lab",
   "file_number",
   "reference_name",
+  "verified_physical_sample",
+  "moved_to_test",
   "column_break_skhe",
   "employee_type",
   "send_back_reason",
@@ -688,7 +695,6 @@
    "label": "Collection Date "
   },
   {
-   "depends_on": "eval:doc.client_type == 'Department'",
    "fieldname": "lab_code_prefix",
    "fieldtype": "Data",
    "label": "Lab Code Prefix"
@@ -711,17 +717,58 @@
    "fieldtype": "Section Break"
   },
   {
+   "default": "1",
+   "fieldname": "is_master_sample",
+   "fieldtype": "Check",
+   "label": "Is Master Sample"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_generated_sample",
+   "fieldtype": "Check",
+   "label": "Is Generated Sample"
+  },
+  {
+   "fieldname": "parent_sample",
+   "fieldtype": "Link",
+   "label": "Parent Sample",
+   "options": "Soil Sample Collection"
+  },
+  {
+   "fieldname": "reference_sample_id",
+   "fieldtype": "Data",
+   "label": "Reference Sample Id"
+  },
+  {
+   "fieldname": "sample_id",
+   "fieldtype": "Data",
+   "label": "Sample ID"
+  },
+  {
    "depends_on": "eval:doc.client_type == 'Farmer'",
-   "fieldname": "date_of_collection1",
+   "fieldname": "date_of_collection",
    "fieldtype": "Date",
    "in_list_view": 1,
    "label": "Date Of Collection"
+  },
+  {
+   "default": "0",
+   "fieldname": "verified_physical_sample",
+   "fieldtype": "Check",
+   "label": "Verified Physical Sample"
+  },
+  {
+   "default": "0",
+   "fieldname": "moved_to_test",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Moved to Test"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-05-09 13:43:10.920204",
+ "modified": "2026-06-02 12:18:00.873238",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Soil Sample Collection",

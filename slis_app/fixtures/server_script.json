@@ -199,13 +199,13 @@
   "doctype_event": "After Save",
   "enable_rate_limit": 0,
   "event_frequency": "All",
-  "modified": "2026-03-20 20:22:37.468696",
+  "modified": "2026-05-13 10:42:10.942418",
   "module": "Slis App",
   "name": "session user see the clients list basis on lab",
   "rate_limit_count": 5,
   "rate_limit_seconds": 86400,
   "reference_doctype": "Employee",
-  "script": "if doc.user_id and doc.custom_lab_name:\n    # delete old permission\n    frappe.db.delete(\"User Permission\", {\n        \"user\": doc.user_id,\n        \"allow\": \"Soil Laboratory\"\n    })\n\n    # create new permission\n    frappe.get_doc({\n        \"doctype\": \"User Permission\",\n        \"user\": doc.user_id,\n        \"allow\": \"Soil Laboratory\",\n        \"for_value\": doc.custom_lab_name,\n        \"apply_to_all_doctypes\": 0,\n        \"applicable_for\": \"Client\"\n    }).insert(ignore_permissions=True)",
+  "script": "# if doc.user_id and doc.custom_lab_name:\n#     # delete old permission\n#     frappe.db.delete(\"User Permission\", {\n#         \"user\": doc.user_id,\n#         \"allow\": \"Soil Laboratory\"\n#     })\n\n#     # create new permission\n#     frappe.get_doc({\n#         \"doctype\": \"User Permission\",\n#         \"user\": doc.user_id,\n#         \"allow\": \"Soil Laboratory\",\n#         \"for_value\": doc.custom_lab_name,\n#         \"apply_to_all_doctypes\": 0,\n#         \"applicable_for\": \"Client\"\n#     }).insert(ignore_permissions=True)\n\n\n    \nif doc.user_id:\n\n    # -------- Soil Laboratory --------\n    if doc.custom_lab_name:\n        # delete old lab permissions\n        lab_perms = frappe.get_all(\n            \"User Permission\",\n            filters={\n                \"user\": doc.user_id,\n                \"allow\": \"Soil Laboratory\"\n            }\n        )\n\n        for p in lab_perms:\n            frappe.delete_doc(\"User Permission\", p.name)\n\n        # add new lab permission\n        if not frappe.db.exists(\n            \"User Permission\",\n            {\n                \"user\": doc.user_id,\n                \"allow\": \"Soil Laboratory\",\n                \"for_value\": doc.custom_lab_name\n            }\n        ):\n            frappe.get_doc({\n                \"doctype\": \"User Permission\",\n                \"user\": doc.user_id,\n                \"allow\": \"Soil Laboratory\",\n                \"for_value\": doc.custom_lab_name,\n                \"apply_to_all_doctypes\": 0,\n                \"applicable_for\": \"Clients\"\n            }).insert(ignore_permissions=True)\n\n    # -------- District Office --------\n    if doc.custom_district_office_name:\n        # delete old district permissions\n        dist_perms = frappe.get_all(\n            \"User Permission\",\n            filters={\n                \"user\": doc.user_id,\n                \"allow\": \"District Office Names\"\n            }\n        )\n\n        for p in dist_perms:\n            frappe.delete_doc(\"User Permission\", p.name)\n\n        # add new district permission\n        if not frappe.db.exists(\n            \"User Permission\",\n            {\n                \"user\": doc.user_id,\n                \"allow\": \"District Office Names\",\n                \"for_value\": doc.custom_district_office_name\n            }\n        ):\n            frappe.get_doc({\n                \"doctype\": \"User Permission\",\n                \"user\": doc.user_id,\n                \"allow\": \"District Office Names\",\n                \"for_value\": doc.custom_district_office_name,\n                \"apply_to_all_doctypes\": 0,\n                \"applicable_for\": \"Clients\"\n            }).insert(ignore_permissions=True)",
   "script_type": "DocType Event"
  },
  {
@@ -226,5 +226,24 @@
   "reference_doctype": "Soil Test Result",
   "script": "# Build a map of old temp names → new real names isn't possible server side\n# Instead, re-link variable_inputs using test_item as the stable key\n\nresult_map = {}\nfor row in doc.results_table:\n    result_map[row.test_item] = row.name\n\nfor var_row in doc.variable_inputs:\n    if var_row.test_item and var_row.test_item in result_map:\n        correct_parent = result_map[var_row.test_item]\n        if var_row.parent_test_row != correct_parent:\n            var_row.parent_test_row = correct_parent",
   "script_type": "DocType Event"
+ },
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Insert",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2026-05-13 16:57:24.935683",
+  "module": "Slis App",
+  "name": "User List Permisssion",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "User",
+  "script": "user = frappe.session.user\n\n# Administrator full access\nif user == \"Administrator\":\n    conditions = \"\"\n\nelse:\n\n    # Get logged-in user's employee details\n    emp = frappe.db.get_value(\n        \"Employee\",\n        {\"user_id\": user},\n        [\n            \"designation\",\n            \"employment_type\",\n            \"custom_lab_name\",\n            \"custom_district_office_name\"\n        ],\n        as_dict=True\n    )\n\n    # No employee linked\n    if not emp:\n        conditions = \"1=0\"\n\n    else:\n\n        designation = emp.designation or \"\"\n        employment_type = emp.employment_type or \"\"\n\n        # FULL ACCESS DESIGNATIONS\n        full_access_designations = [\n            \"PSC Officer\",\n            \"Managing Director\",\n            \"Additional Director\",\n            \"Joint Director\",\n            \"Director\"\n        ]\n\n        # FULL USER LIST\n        if designation in full_access_designations:\n            conditions = \"\"\n\n        # SENIOR CHEMIST -> SAME LAB USERS\n        elif designation == \"Senior Chemist\":\n\n            employees = frappe.get_all(\n                \"Employee\",\n                filters={\n                    \"custom_lab_name\": emp.custom_lab_name\n                },\n                pluck=\"user_id\"\n            )\n\n            users = [u for u in employees if u]\n\n            if users:\n                users = \"', '\".join(users)\n                conditions = (\n                    f\"`tabUser`.`name` IN ('{users}')\"\n                )\n            else:\n                conditions = \"1=0\"\n\n        # ASSISTANT DIRECTOR -> SAME DISTRICT OFFICE USERS\n        elif designation == \"Assistant Director\":\n\n            employees = frappe.get_all(\n                \"Employee\",\n                filters={\n                    \"custom_district_office_name\":\n                    emp.custom_district_office_name\n                },\n                pluck=\"user_id\"\n            )\n\n            users = [u for u in employees if u]\n\n            if users:\n                users = \"', '\".join(users)\n                conditions = (\n                    f\"`tabUser`.`name` IN ('{users}')\"\n                )\n            else:\n                conditions = \"1=0\"\n\n        # OTHER DESIGNATIONS -> ONLY OWN USER\n        else:\n\n            conditions = (\n                f\"`tabUser`.`name` = '{user}'\"\n            )",
+  "script_type": "Permission Query"
  }
 ]

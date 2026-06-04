@@ -1,0 +1,19 @@
+{
+ "content": null,
+ "creation": "2026-06-03 10:34:21.511751",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-06-03 10:34:21.511751",
+ "modified_by": "Administrator",
+ "module": "Slis App",
+ "name": "slis_bulk_entry",
+ "owner": "Administrator",
+ "page_name": "slis_bulk_entry",
+ "roles": [],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 1,
+ "title": "Test Entry"
+}

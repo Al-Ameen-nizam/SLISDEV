@@ -6,3 +6,4 @@ frappe.query_reports["Assignment Pending Report"] = {
 
 	]
 };
+

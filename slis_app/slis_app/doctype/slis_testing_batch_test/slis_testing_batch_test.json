@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-06-03 14:22:12.155045",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "lab_code",
+  "client_reference",
+  "column_break_uhrc",
+  "raw_reading",
+  "calculated_value",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "lab_code",
+   "fieldtype": "Link",
+   "label": "Lab Code",
+   "options": "Soil Sample Collection"
+  },
+  {
+   "fetch_from": "lab_code.client_name",
+   "fieldname": "client_reference",
+   "fieldtype": "Data",
+   "label": "Client Reference"
+  },
+  {
+   "fieldname": "column_break_uhrc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "raw_reading",
+   "fieldtype": "Float",
+   "label": "Raw Reading"
+  },
+  {
+   "fieldname": "calculated_value",
+   "fieldtype": "Float",
+   "label": "Calculated Value"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending Input\nCompleted"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-06-03 14:28:19.668442",
+ "modified_by": "Administrator",
+ "module": "Slis App",
+ "name": "SLIS Testing Batch Test",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

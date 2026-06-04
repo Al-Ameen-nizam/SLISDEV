@@ -7,6 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "sample_id",
+  "variant_reference",
   "lab_code",
   "values_json"
  ],
@@ -24,14 +25,21 @@
   {
    "fieldname": "lab_code",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Lab Code"
+  },
+  {
+   "fieldname": "variant_reference",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Variant Reference"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-04-27 10:37:14.925844",
+ "modified": "2026-05-21 16:41:06.653178",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Sample Data",

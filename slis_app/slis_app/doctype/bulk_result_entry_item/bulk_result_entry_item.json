@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-05-27 20:13:38.190813",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sample_id",
+  "test",
+  "result",
+  "result_label",
+  "variable_json",
+  "completed"
+ ],
+ "fields": [
+  {
+   "fieldname": "sample_id",
+   "fieldtype": "Link",
+   "label": "Sample ID",
+   "options": "Soil Sample Collection"
+  },
+  {
+   "fieldname": "test",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Test",
+   "options": "Soil Test Package"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Result"
+  },
+  {
+   "fieldname": "result_label",
+   "fieldtype": "Data",
+   "label": "Result Label"
+  },
+  {
+   "fieldname": "variable_json",
+   "fieldtype": "Long Text",
+   "label": "Variable JSON"
+  },
+  {
+   "default": "0",
+   "fieldname": "completed",
+   "fieldtype": "Check",
+   "label": "Completed"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-05-27 20:19:30.465983",
+ "modified_by": "Administrator",
+ "module": "Slis App",
+ "name": "Bulk Result Entry Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
