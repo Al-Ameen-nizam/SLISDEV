@@ -4,7 +4,7 @@
   "doctype": "Workflow",
   "document_type": "Soil Sample Collection",
   "is_active": 1,
-  "modified": "2026-05-10 12:26:26.077827",
+  "modified": "2026-06-16 10:55:21.784577",
   "name": "soil movements",
   "override_status": 0,
   "send_email_alert": 0,
@@ -21,22 +21,6 @@
     "parenttype": "Workflow",
     "send_email": 1,
     "state": "Draft",
-    "update_field": "status",
-    "update_value": "save",
-    "workflow_builder_id": null
-   },
-   {
-    "allow_edit": "Soil Intaker L1",
-    "avoid_status_override": 0,
-    "doc_status": "0",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": null,
-    "parent": "soil movements",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "send_email": 1,
-    "state": "Save",
     "update_field": "status",
     "update_value": "Enter File number",
     "workflow_builder_id": null
@@ -71,6 +55,38 @@
     "state": "With Senior Chemist",
     "update_field": "status",
     "update_value": "   With Senior Chemist",
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Soil Intaker L2",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "soil movements",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "send_email": 1,
+    "state": "Transferred",
+    "update_field": "status",
+    "update_value": "Transferred",
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Soil Intaker L2",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "soil movements",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "send_email": 1,
+    "state": "Returned",
+    "update_field": "status",
+    "update_value": "Returned",
     "workflow_builder_id": null
    },
    {
@@ -154,38 +170,6 @@
     "workflow_builder_id": null
    },
    {
-    "allow_edit": "Soil Intaker L2",
-    "avoid_status_override": 0,
-    "doc_status": "0",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": null,
-    "parent": "soil movements",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "send_email": 1,
-    "state": "Returned to Senior Chemist(Overload)",
-    "update_field": "status",
-    "update_value": "Returned to Senior Chemist(Overload)",
-    "workflow_builder_id": null
-   },
-   {
-    "allow_edit": "PSC Officer",
-    "avoid_status_override": 0,
-    "doc_status": "0",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": null,
-    "parent": "soil movements",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "send_email": 1,
-    "state": "Returned to PSC (Overload)",
-    "update_field": "status",
-    "update_value": "Returned to PSC (Overload)",
-    "workflow_builder_id": null
-   },
-   {
     "allow_edit": "Soil Intaker L1",
     "avoid_status_override": 0,
     "doc_status": "0",
@@ -252,19 +236,6 @@
   ],
   "transitions": [
    {
-    "action": "save",
-    "allow_self_approval": 1,
-    "allowed": "Soil Intaker L1",
-    "condition": null,
-    "next_state": "Enter File number",
-    "parent": "soil movements",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "send_email_to_creator": 0,
-    "state": "Draft",
-    "workflow_builder_id": null
-   },
-   {
     "action": "Assign to Senior chemist",
     "allow_self_approval": 1,
     "allowed": "Soil Intaker L1",
@@ -274,7 +245,7 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "send_email_to_creator": 0,
-    "state": "Enter File number",
+    "state": "Draft",
     "workflow_builder_id": null
    },
    {
@@ -287,7 +258,7 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "send_email_to_creator": 0,
-    "state": "Enter File number",
+    "state": "Draft",
     "workflow_builder_id": null
    },
    {
@@ -317,11 +288,11 @@
     "workflow_builder_id": null
    },
    {
-    "action": "Send Back",
+    "action": "Transfer",
     "allow_self_approval": 1,
     "allowed": "Soil Intaker L2",
-    "condition": "doc.client_type in [\"Department\"] and doc.allow_send_back_reason == 1",
-    "next_state": "Returned to PSC (Overload)",
+    "condition": "doc.client_type == \"Department\"",
+    "next_state": "Transferred",
     "parent": "soil movements",
     "parentfield": "transitions",
     "parenttype": "Workflow",
@@ -330,29 +301,16 @@
     "workflow_builder_id": null
    },
    {
-    "action": "Send Back",
+    "action": "Return",
     "allow_self_approval": 1,
     "allowed": "Soil Intaker L2",
-    "condition": "doc.client_type in [\"Department\"]",
-    "next_state": "Returned to PSC (Overload)",
+    "condition": "doc.client_type == \"Department\"",
+    "next_state": "Returned",
     "parent": "soil movements",
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "send_email_to_creator": 0,
-    "state": "Returned to Senior Chemist(Overload)",
-    "workflow_builder_id": null
-   },
-   {
-    "action": "Assign to Senior chemist",
-    "allow_self_approval": 1,
-    "allowed": "PSC Officer",
-    "condition": "doc.client_type in [\"Department\",\"Farmer\", \"Consultancy\"]",
-    "next_state": "With Senior Chemist",
-    "parent": "soil movements",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "send_email_to_creator": 0,
-    "state": "Returned to PSC (Overload)",
+    "state": "Transferred",
     "workflow_builder_id": null
    },
    {
@@ -361,19 +319,6 @@
     "allowed": "Soil Intaker L1",
     "condition": null,
     "next_state": "completed",
-    "parent": "soil movements",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "send_email_to_creator": 0,
-    "state": "With Research Assistant",
-    "workflow_builder_id": null
-   },
-   {
-    "action": "Send Back",
-    "allow_self_approval": 1,
-    "allowed": "Soil Intaker L1",
-    "condition": null,
-    "next_state": "Returned to Senior Chemist(Overload)",
     "parent": "soil movements",
     "parentfield": "transitions",
     "parenttype": "Workflow",

@@ -170,3 +170,7 @@ def get_scheme_data(selected_year=None, selected_month=None, laboratory=None):
         "labels":   labels,
         "datasets": [{"name": "Samples", "values": values}]
     }
+
+
+
+

@@ -7,6 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "section_break_u2ia",
+  "column_break_dxfl",
   "amended_from",
   "entry_date",
   "status",
@@ -89,13 +90,18 @@
    "fieldtype": "Data",
    "label": "Batch ID",
    "unique": 1
+  },
+  {
+   "fieldname": "column_break_dxfl",
+   "fieldtype": "Column Break",
+   "hidden": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-06-04 13:01:44.491560",
+ "modified": "2026-06-06 11:41:08.829524",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Bulk Result Entry",

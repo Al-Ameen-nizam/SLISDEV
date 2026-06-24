@@ -391,6 +391,7 @@ setInterval(() => {
                         // =====================================
 
                         if (is_farmer) {
+                            console.log("SAMPLE DATA =", child_doc.sample_data);
 
                             if (
                                 existing_sample_ids.includes(
@@ -399,26 +400,26 @@ setInterval(() => {
                             ) continue;
 
                             if (
-                                !test_result_doc
-                                .test_sample_data
+                                !test_result_doc.test_sample_data
                             ) {
 
-                                test_result_doc
-                                    .test_sample_data = [];
+                                test_result_doc.test_sample_data = [];
                             }
 
-                            test_result_doc
-                                .test_sample_data.push({
+                            let farmer_row =
+                                (child_doc.sample_data || [])[0];
+                            console.log("FARMER ROW =", farmer_row);
+                            test_result_doc.test_sample_data.push({
 
-                                    sample_id:
-                                        child_doc.name,
+                                sample_id:
+                                    farmer_row?.sample_id || child_doc.name,
 
-                                    lab_code:
-                                        child_doc.lab_code || "",
+                                lab_code:
+                                    farmer_row?.lab_code || "",
 
-                                    values_json:
-                                        "{}"
-                                });
+                                values_json:
+                                    farmer_row?.values_json || "{}"
+                            });
 
                             existing_sample_ids.push(
                                 child_doc.name
@@ -426,7 +427,6 @@ setInterval(() => {
 
                             continue;
                         }
-
                         // =====================================
                         // DEPARTMENT / CONSULTANCY
                         // =====================================
@@ -544,7 +544,8 @@ setInterval(() => {
                             child_doc.name,
                             {
                                 status: "With Research Assistant",
-                                moved_to_test: 1
+                                moved_to_test: 1,
+                                lab_name: parent_doc.target_lab
                             }
                         );
                     }
@@ -553,10 +554,10 @@ setInterval(() => {
                         parent_name,
                         {
                             status: "With Research Assistant",
-                            moved_to_test: 1
+                            moved_to_test: 1,
+                            lab_name: parent_doc.target_lab
                         }
                     );
-
                     frappe.show_alert({
                         message: `${parent_name} moved to test successfully`,
                         indicator: "green"
@@ -608,7 +609,65 @@ setInterval(() => {
         $(button).addClass(
         "custom-move-test-btn"
     );
+    // =====================================
+    // VERIFY PHYSICAL SAMPLE ACTION
+    // =====================================
 
+    cur_list.page.add_action_item(
+    __("Verify Physical Sample"),
+
+    async function () {
+
+        let selected =
+            cur_list.get_checked_items();
+
+        if (
+            !selected ||
+            selected.length === 0
+        ) {
+
+            frappe.msgprint(
+                __("Please select at least one sample")
+            );
+
+            return;
+        }
+
+        let updated_count = 0;
+
+        for (let item of selected) {
+
+            let doc =
+                await frappe.db.get_doc(
+                    "Soil Sample Collection",
+                    item.name
+                );
+
+            if (doc.verified_physical_sample) {
+                continue;
+            }
+
+            await frappe.db.set_value(
+                "Soil Sample Collection",
+                doc.name,
+                {
+                    verified_physical_sample: 1
+                }
+            );
+
+            updated_count++;
+        }
+
+        frappe.show_alert({
+            message:
+                `${updated_count} sample(s) verified successfully`,
+            indicator: "green"
+        });
+
+        cur_list.refresh();
+    }
+);
+  
     // =====================================
     // BULK RESULT ENTRY BUTTON
     // =====================================
@@ -802,7 +861,160 @@ setInterval(() => {
                             );
                         }
 
+                        // =====================================
+                        // PARENT -> AUTO SELECT CHILDREN
+                        // =====================================
+                       
+                        $(document).on(
+                            "change",
+                            "input[type='checkbox']",
+                            async function () {
+
+                                let checked =
+                                    $(this).prop("checked");
+
+                                let row_name =
+                                    $(this)
+                                    .closest('.list-row-container')
+                                    .find('.list-subject a')
+                                    .text()
+                                    .trim();
+
+                                if (!row_name) {
+                                    return;
+                                }
+
+                                let doc =
+                                    await frappe.db.get_doc(
+                                        "Soil Sample Collection",
+                                        row_name
+                                    );
+
+                                // Farmer skip
+                                if (doc.client_type === "Farmer") {
+                                    return;
+                                }
+
+                                // =====================================
+                                // PARENT -> CHILDREN
+                                // =====================================
+
+                                if (!doc.parent_sample) {
+
+                                    let children =
+                                        await frappe.db.get_list(
+                                            "Soil Sample Collection",
+                                            {
+                                                filters: {
+                                                    parent_sample: doc.name
+                                                },
+                                                fields: ["name"]
+                                            }
+                                        );
+
+                                    children.forEach(child => {
+
+                                        $('.list-row-container').each(function () {
+
+                                            let child_row_name =
+                                                $(this)
+                                                .find('.list-subject a')
+                                                .text()
+                                                .trim();
+
+                                            if (
+                                                child_row_name === child.name
+                                            ) {
+
+                                                $(this)
+                                                    .find(
+                                                        'input[type="checkbox"]'
+                                                    )
+                                                    .prop(
+                                                        'checked',
+                                                        checked
+                                                    );
+                                            }
+                                        });
+
+                                    });
+                                }
+
+                                // =====================================
+                                // CHILD -> PARENT
+                                // =====================================
+
+                                else {
+
+                                    let siblings =
+                                        await frappe.db.get_list(
+                                            "Soil Sample Collection",
+                                            {
+                                                filters: {
+                                                    parent_sample:
+                                                        doc.parent_sample
+                                                },
+                                                fields: ["name"]
+                                            }
+                                        );
+
+                                    let all_checked = true;
+
+                                    siblings.forEach(sibling => {
+
+                                        $('.list-row-container').each(function () {
+
+                                            let sibling_name =
+                                                $(this)
+                                                .find('.list-subject a')
+                                                .text()
+                                                .trim();
+
+                                            if (
+                                                sibling_name === sibling.name
+                                            ) {
+
+                                                let is_checked =
+                                                    $(this)
+                                                    .find(
+                                                        'input[type="checkbox"]'
+                                                    )
+                                                    .prop("checked");
+
+                                                if (!is_checked) {
+                                                    all_checked = false;
+                                                }
+                                            }
+                                        });
+
+                                    });
+
+                                    $('.list-row-container').each(function () {
+
+                                        let parent_row_name =
+                                            $(this)
+                                            .find('.list-subject a')
+                                            .text()
+                                            .trim();
+
+                                        if (
+                                            parent_row_name ===
+                                            doc.parent_sample
+                                        ) {
+
+                                            $(this)
+                                                .find(
+                                                    'input[type="checkbox"]'
+                                                )
+                                                .prop(
+                                                    "checked",
+                                                    all_checked
+                                                );
+                                        }
+                                    });
+                                }
+                            }
+                        );                                                                                                                                           
                         console.log("BUTTON ADDED");
 
-                    }, 2000);
-                    
+                        }, 2000);

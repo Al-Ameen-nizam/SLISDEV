@@ -57,15 +57,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-03-04 15:38:51.675735",
-  "name": "completed",
-  "style": "",
-  "workflow_state_name": "completed"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2026-03-09 15:17:00.562761",
   "name": "Pending PSC Approval",
   "style": "",
@@ -201,24 +192,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-02-06 22:54:55.210574",
-  "name": "With Research Assistant",
-  "style": "",
-  "workflow_state_name": "With Research Assistant"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2026-02-06 22:54:10.124144",
-  "name": "With PSC Officer",
-  "style": "",
-  "workflow_state_name": "With PSC Officer"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2026-02-06 22:50:19.147335",
   "name": "File Number Required",
   "style": "",
@@ -237,19 +210,10 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-02-06 22:47:40.794136",
-  "name": "With Assistant Director",
+  "modified": "2026-02-06 22:55:48.093392",
+  "name": "Returned to PSC (Overload)",
   "style": "",
-  "workflow_state_name": "With Assistant Director"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2026-02-06 22:46:36.793131",
-  "name": "With Senior Chemist",
-  "style": "",
-  "workflow_state_name": "With Senior Chemist"
+  "workflow_state_name": "Returned to PSC (Overload)"
  },
  {
   "docstatus": 0,
@@ -273,6 +237,24 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2026-02-06 22:54:55.210574",
+  "name": "With Research Assistant",
+  "style": "",
+  "workflow_state_name": "With Research Assistant"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-03-04 15:38:51.675735",
+  "name": "completed",
+  "style": "",
+  "workflow_state_name": "completed"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2026-02-20 10:48:25.640663",
   "name": "Enter File number",
   "style": "",
@@ -282,9 +264,45 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-02-06 22:55:48.093392",
-  "name": "Returned to PSC (Overload)",
+  "modified": "2026-06-09 09:24:39.897219",
+  "name": "Returned",
   "style": "",
-  "workflow_state_name": "Returned to PSC (Overload)"
+  "workflow_state_name": "Returned"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-02-06 22:54:10.124144",
+  "name": "With PSC Officer",
+  "style": "",
+  "workflow_state_name": "With PSC Officer"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-02-06 22:47:40.794136",
+  "name": "With Assistant Director",
+  "style": "",
+  "workflow_state_name": "With Assistant Director"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-02-06 22:46:36.793131",
+  "name": "With Senior Chemist",
+  "style": "",
+  "workflow_state_name": "With Senior Chemist"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-06-09 09:22:26.129300",
+  "name": "Transferred",
+  "style": "",
+  "workflow_state_name": "Transferred"
  }
 ]

@@ -68,7 +68,7 @@ def get_labs(user):
     if user == "Administrator" or "System Manager" in roles:
         return frappe.get_all("Soil Laboratory", pluck="name")
 
-    if "Senior Chemist" in roles:
+    if "Soil Intaker L2" in roles:
         lab = frappe.db.get_value(
             "Employee",
             {"user_id": user},
@@ -205,7 +205,8 @@ def get_data(filters, month, year, financial_year, fy_start):
             elif s.status in (
                 "With Senior Chemist",
                 "With Research Assistant",
-                "Returned to Senior Chemist(Overload)"
+                "Returned",
+                "Transferred"
             ):
                 pending += 1
 
@@ -412,6 +413,12 @@ def get_session_two_data(ra=False, user=None):
 
         sample_lab = get_sample_lab(r)
 
+        if r.status in ("Transferred"):
+        sample_lab = r.target_lab
+    else:
+        sample_lab = get_sample_lab(r)
+
+
         if sample_lab not in data:
             continue
         if r.status == "completed":
@@ -420,7 +427,8 @@ def get_session_two_data(ra=False, user=None):
         if r.status not in (
             "With Senior Chemist",
             "With Research Assistant",
-            "Returned to Senior Chemist(Overload)"
+            "Returned",
+            "Transferred"
         ):
             continue
 
@@ -455,10 +463,32 @@ def build_html(c1, d1, c2, d2, ra=False):
 
     html = """
     <style>
-    .box{overflow-x:auto;border:1px solid #ccc;margin-bottom:20px;}
-    table{border-collapse:collapse;width:100%;}
-    th,td{border:1px solid #ccc;padding:8px;text-align:center;}
-    th{background:#f5f5f5;}
+    .box{
+        overflow-x:auto;
+        border:1px solid #ccc;
+        margin-bottom:20px;
+        cursor:grab;
+    }
+
+    .box.active{
+        cursor:grabbing;
+        user-select:none;
+    }
+
+    table{
+        border-collapse:collapse;
+        width:100%;
+    }
+
+    th,td{
+        border:1px solid #ccc;
+        padding:8px;
+        text-align:center;
+    }
+
+    th{
+        background:#f5f5f5;
+    }
     </style>
     """
 
@@ -544,5 +574,40 @@ def build_html(c1, d1, c2, d2, ra=False):
         html += "</tr>"
 
     html += "</table></div>"
+    html += """
+    <script>
+    document.querySelectorAll('.box').forEach(box => {
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        box.addEventListener('mousedown', (e) => {
+            isDown = true;
+            box.classList.add('active');
+            startX = e.pageX - box.offsetLeft;
+            scrollLeft = box.scrollLeft;
+        });
+
+        box.addEventListener('mouseleave', () => {
+            isDown = false;
+            box.classList.remove('active');
+        });
+
+        box.addEventListener('mouseup', () => {
+            isDown = false;
+            box.classList.remove('active');
+        });
+
+        box.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+
+            e.preventDefault();
+            const x = e.pageX - box.offsetLeft;
+            const walk = (x - startX) * 2;
+            box.scrollLeft = scrollLeft - walk;
+        });
+    });
+    </script>
+    """
 
     return html

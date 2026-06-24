@@ -1,0 +1,106 @@
+---
+title: Soil Nutrient Map
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soil Nutrient Map</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="/assets/slis_app/css/soil-map.css" />
+</head>
+<body>
+
+  <!-- ── Toolbar ─────────────────────────────────────────────── -->
+  <header class="sm-toolbar" id="toolbar">
+    <div class="sm-toolbar__brand">
+      <span class="sm-brand-icon">🌱</span>
+      <span class="sm-brand-name">SoilMap</span>
+    </div>
+
+    <div class="sm-toolbar__controls" id="controls" style="display:none;">
+      <!-- Parameter dropdown — populated dynamically -->
+      <div class="sm-select-wrap">
+        <select id="paramSelect" class="sm-select"></select>
+      </div>
+
+      <!-- Layer toggles -->
+      <label class="sm-toggle">
+        <input type="checkbox" id="toggleIDW" checked />
+        <span class="sm-toggle__track"></span>
+        <span class="sm-toggle__label">IDW overlay</span>
+      </label>
+
+      <label class="sm-toggle">
+        <input type="checkbox" id="toggleMarkers" checked />
+        <span class="sm-toggle__track"></span>
+        <span class="sm-toggle__label">Markers</span>
+      </label>
+
+      <!-- Computing badge -->
+      <span class="sm-badge sm-badge--computing" id="computingBadge" style="display:none;">
+        <span class="sm-spinner"></span> Computing…
+      </span>
+
+      <!-- Interpolation result badge -->
+      <span class="sm-badge sm-badge--result" id="resultBadge" style="display:none;"></span>
+
+      <span class="sm-point-count" id="pointCount"></span>
+    </div>
+
+    <!-- Load / reset button -->
+    <div class="sm-toolbar__actions">
+      <button class="sm-btn" id="loadBtn">Load GeoJSON</button>
+      <input type="file" id="fileInput" accept=".geojson,.json" style="display:none;" />
+    </div>
+  </header>
+
+  <!-- ── Main area ───────────────────────────────────────────── -->
+  <main class="sm-main">
+
+    <!-- Drop zone (shown before data is loaded) -->
+    <div class="sm-dropzone" id="dropzone">
+      <div class="sm-dropzone__inner">
+        <div class="sm-dropzone__icon">🗺️</div>
+        <p class="sm-dropzone__title">Drop your GeoJSON here</p>
+        <p class="sm-dropzone__sub">or click <strong>Load GeoJSON</strong> above · .geojson / .json</p>
+        <p class="sm-dropzone__sub" id="apiHint" style="margin-top:12px; color: var(--accent);">
+          <!-- Populated by JS if Frappe API is available -->
+        </p>
+      </div>
+    </div>
+
+    <!-- Map container (hidden until data loaded) -->
+    <div id="map" style="display:none; height:100%; width:100%;"></div>
+
+    <!-- Legend (inside map area, positioned absolute) -->
+    <div class="sm-legend" id="legend" style="display:none;">
+      <div class="sm-legend__title" id="legendTitle"></div>
+      <div class="sm-legend__bar" id="legendBar"></div>
+      <div class="sm-legend__labels">
+        <span id="legendMin"></span>
+        <span id="legendMax"></span>
+      </div>
+      <div class="sm-legend__note">5th–95th percentile · click map to query</div>
+    </div>
+
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Page JS -->
+  <script src="/assets/slis_app/js/soil-map.js"></script>
+
+</body>
+</html>

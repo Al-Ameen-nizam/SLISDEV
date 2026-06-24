@@ -25,7 +25,10 @@ app_license = "mit"
 # ------------------
 
 #assign to button hding feature
-app_include_js = "/assets/slis_app/js/global_listview.js"
+app_include_js = [
+    "/assets/slis_app/js/global_listview.js",
+    "/assets/slis_app/js/xlsx.full.min.js"
+]
 
 
 # include js, css files in header of desk.html

@@ -152,7 +152,7 @@ def get_permission_query_conditions(user):
         user = frappe.session.user
 
     # Full access for Administrator
-    if user == "Administrator":
+    if user == "Administrator" or user == "SLIS Admin":
         return ""
 
     employee = frappe.db.get_value(
@@ -183,7 +183,7 @@ def has_permission(doc, user=None):
         user = frappe.session.user
 
     # Admin full access
-    if user == "Administrator":
+    if user == "Administrator" or user == "SLIS Admin":
         return True
 
     # ✅ Allow creation safely

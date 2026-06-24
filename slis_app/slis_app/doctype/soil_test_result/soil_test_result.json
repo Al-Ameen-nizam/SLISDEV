@@ -42,6 +42,7 @@
    "depends_on": "eval:doc.client_type != 'Department'",
    "fieldname": "recommendations_table",
    "fieldtype": "Table",
+   "hidden": 1,
    "label": "Recommendations Table",
    "options": "Fertilizer Recommendation Entry"
   },
@@ -70,9 +71,9 @@
    "label": "Department Programs Names"
   },
   {
-   "depends_on": "eval:doc.client_type == 'Department' || doc.client_type == 'Consultancy'",
    "fieldname": "test_sample_data",
    "fieldtype": "Table",
+   "hidden": 1,
    "label": "Test Sample Data ",
    "options": "Sample Data"
   },
@@ -88,19 +89,16 @@
    "label": "HTML"
   },
   {
-   "depends_on": "eval:doc.client_type == 'Department' || doc.client_type == 'Consultancy'",
    "fieldname": "lab_code_prefix",
    "fieldtype": "Data",
    "label": "Lab Code Prefix"
   },
   {
-   "depends_on": "eval:doc.client_type == 'Department' || doc.client_type == 'Consultancy'",
    "fieldname": "lab_code_start",
    "fieldtype": "Int",
    "label": "Lab Code Start"
   },
   {
-   "depends_on": "eval:doc.client_type != 'Farmer'",
    "fieldname": "section_break_amew",
    "fieldtype": "Section Break"
   },
@@ -114,7 +112,7 @@
  "hide_toolbar": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-06-03 16:55:33.659310",
+ "modified": "2026-06-15 16:39:25.815769",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Soil Test Result",

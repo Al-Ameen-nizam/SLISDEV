@@ -91,8 +91,8 @@
   "assigned_to_lab_date",
   "assigned_to_ra__date",
   "completed_date",
-  "return_to_psc_date",
   "return_to_sc_date",
+  "transfer_date",
   "common_section",
   "date_of_collection",
   "lab_register_created",
@@ -112,7 +112,10 @@
   "column_break_skhe",
   "employee_type",
   "send_back_reason",
-  "creator_user"
+  "creator_user",
+  "transfer_status",
+  "is_transferred",
+  "is_returned"
  ],
  "fields": [
   {
@@ -601,12 +604,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "return_to_psc_date",
-   "fieldtype": "Date",
-   "label": "Return to PSC Date",
-   "read_only": 1
-  },
-  {
    "fieldname": "creator_user",
    "fieldtype": "Data",
    "hidden": 1,
@@ -622,7 +619,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "status",
-   "options": "\nDraft\nSave\nEnter File number\nWith Senior Chemist\nWith Assistant Director\nWith Director\nWith PSC Officer\nWith Research Assistant\nReturned to Senior Chemist(Overload)\nReturned to PSC (Overload)\ncompleted\nCancelled"
+   "options": "\nDraft\nSave\nEnter File number\nWith Senior Chemist\nWith Assistant Director\nWith Director\nWith PSC Officer\nWith Research Assistant\nTransferred\nReturned\ncompleted\nCancelled"
   },
   {
    "fieldname": "total_parameter_count",
@@ -763,12 +760,38 @@
    "fieldtype": "Check",
    "hidden": 1,
    "label": "Moved to Test"
+  },
+  {
+   "fieldname": "transfer_date",
+   "fieldtype": "Date",
+   "label": "Transfer Date"
+  },
+  {
+   "fieldname": "transfer_status",
+   "fieldtype": "Select",
+   "label": "Transfer status",
+   "options": "\nTranferred to\nRetured to",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_transferred",
+   "fieldtype": "Check",
+   "label": "Is Transferred",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_returned",
+   "fieldtype": "Check",
+   "label": "Is Returned",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-06-02 12:18:00.873238",
+ "modified": "2026-06-19 16:22:08.317556",
  "modified_by": "Administrator",
  "module": "Slis App",
  "name": "Soil Sample Collection",
